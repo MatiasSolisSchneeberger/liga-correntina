@@ -4,17 +4,17 @@ Stack: React, TypeScript, Vite, Vitest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Componente (archivo) | `PascalCase.tsx` | `ListaEquipos.tsx` |
-| Test de componente | `<Componente>.test.tsx`, al lado | `ListaEquipos.test.tsx` |
-| Hook | `useCamelCase.ts` | `useEquipos.ts` |
-| Utilidad / datos | `camelCase.ts` | `tabla.ts` |
-| Tipos | `PascalCase`, en `types.ts` | `Equipo` |
-| Variables y funciones | `camelCase` | `equiposFiltrados` |
-| Constantes | `UPPER_SNAKE_CASE` | `MAX_EQUIPOS` |
-| Props | `camelCase`; handlers `onAlgo` | `onSeleccionar` |
-| E2E | `e2e/<tema>.spec.ts` | `inicio.spec.ts` |
+| Qué                   | Formato                          | Ejemplo                 |
+| --------------------- | -------------------------------- | ----------------------- |
+| Componente (archivo)  | `PascalCase.tsx`                 | `ListaEquipos.tsx`      |
+| Test de componente    | `<Componente>.test.tsx`, al lado | `ListaEquipos.test.tsx` |
+| Hook                  | `useCamelCase.ts`                | `useEquipos.ts`         |
+| Utilidad / datos      | `camelCase.ts`                   | `tabla.ts`              |
+| Tipos                 | `PascalCase`, en `types.ts`      | `Equipo`                |
+| Variables y funciones | `camelCase`                      | `equiposFiltrados`      |
+| Constantes            | `UPPER_SNAKE_CASE`               | `MAX_EQUIPOS`           |
+| Props                 | `camelCase`; handlers `onAlgo`   | `onSeleccionar`         |
+| E2E                   | `e2e/<tema>.spec.ts`             | `inicio.spec.ts`        |
 
 ## Arquitectura
 
@@ -31,6 +31,13 @@ src/
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
 - Sin estado global ni librerías nuevas.
+- Sin estilos inline: las clases van en `estilos.css`.
+
+## Accesibilidad
+
+- HTML semántico (`article`, `ul`, `h2`) antes que `div`.
+- Toda imagen con `alt`; todo control con nombre accesible.
+- La información no depende solo del color.
 
 ## Límites propios
 
@@ -47,4 +54,5 @@ src/
 
 - Vitest + Testing Library. Se busca por rol/label (`getByRole`), no por clase CSS.
 - E2E con Playwright en `e2e/`.
+- Se prueba lo que ve la persona, no el estado interno.
 - Comandos: `npm test`, `npm run e2e`.

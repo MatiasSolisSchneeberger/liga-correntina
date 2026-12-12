@@ -4,16 +4,16 @@ Stack: Express, TypeScript, Vitest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Archivos de código | `camelCase.ts` | `tabla.ts` |
-| Rutas | `<recurso>.routes.ts` | `equipos.routes.ts` |
-| Test | `tests/<tema>.test.ts` | `equipos.test.ts` |
-| E2E | `e2e/<tema>.e2e.test.ts` | `equipos.e2e.test.ts` |
-| Variables y funciones | `camelCase` | `buscarEquipo` |
-| Tipos | `PascalCase` | `Partido` |
-| Constantes | `UPPER_SNAKE_CASE` | `PUERTO_POR_DEFECTO` |
-| URLs | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
+| Qué                   | Formato                       | Ejemplo                 |
+| --------------------- | ----------------------------- | ----------------------- |
+| Archivos de código    | `camelCase.ts`                | `tabla.ts`              |
+| Rutas                 | `<recurso>.routes.ts`         | `equipos.routes.ts`     |
+| Test                  | `tests/<tema>.test.ts`        | `equipos.test.ts`       |
+| E2E                   | `e2e/<tema>.e2e.test.ts`      | `equipos.e2e.test.ts`   |
+| Variables y funciones | `camelCase`                   | `buscarEquipo`          |
+| Tipos                 | `PascalCase`                  | `Partido`               |
+| Constantes            | `UPPER_SNAKE_CASE`            | `PUERTO_POR_DEFECTO`    |
+| URLs                  | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
 
 ## Arquitectura
 
@@ -27,6 +27,7 @@ tests/          pruebas con supertest sobre `app`
 e2e/            servidor levantado de verdad
 ```
 
+- Con hasta 3 endpoints, las rutas viven en `app.ts`. Si se pasa del límite de líneas, se separan en `<recurso>.routes.ts`.
 - `app.ts` nunca llama a `listen`: así los tests importan `app`.
 - Handler: valida entrada, llama a una función de lógica, responde. Sin cálculos adentro.
 - Datos en memoria; se reinician con el servidor.
@@ -36,6 +37,10 @@ e2e/            servidor levantado de verdad
 - JSON siempre. Status correctos: 200, 201, 400 (entrada inválida), 404 (no existe).
 - Error: `{ "error": "mensaje en español" }`.
 - Se valida el body y los parámetros antes de usarlos.
+- 409 si el recurso ya existe (duplicado).
+- El mensaje de error dice qué campo falló.
+- Números de entrada: enteros, sin convertir textos (`"2"` es inválido en el body).
+- Un 201 devuelve el recurso creado, con su `id`.
 - Handler: máximo 15 líneas.
 
 ## TypeScript
@@ -46,4 +51,6 @@ e2e/            servidor levantado de verdad
 ## Tests
 
 - Vitest + supertest contra `app`, sin abrir puerto.
+- Cada endpoint: un test del caso feliz y uno por cada status de error.
+- Se verifica el status y el body.
 - Comandos: `npm test`, `npm run e2e`.
