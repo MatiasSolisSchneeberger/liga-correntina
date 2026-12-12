@@ -24,3 +24,10 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Implementado: cargar y consultar partidos
+
+- `POST /partidos`: carga un resultado. Devuelve `201` con el partido y su `id`. Si los datos son inválidos devuelve `400`, y si el partido ya está cargado, `409`.
+- `GET /equipos/{id}/partidos`: devuelve los partidos del equipo (de local y de visitante) ordenados por fecha. Si el equipo no existe devuelve `404`.
+- Probar: `npm test`, `npm run e2e`, o `npm run dev` y luego `curl localhost:3000/equipos/alvear/partidos`.
+- Spec: `specs/partidos/`.
